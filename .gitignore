@@ -33,3 +33,10 @@ google-services.json
 
 # Android Profiling
 *.hprof
+__pycache__/
+*.pyc
+.aws-sam/
+.env
+cloud.properties
+samconfig.toml
+*service-account*.json
