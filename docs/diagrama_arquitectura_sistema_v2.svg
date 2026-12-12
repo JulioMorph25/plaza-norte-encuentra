@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1120" viewBox="0 0 1680 1120" role="img" aria-labelledby="titulo descripcion">
+ <title id="titulo">Arquitectura de Plaza Norte Encuentra: MVVM y Clean Architecture</title>
+ <desc id="descripcion">El patrón MVVM muestra Vista, ViewModel y Modelo de forma separada. El Modelo se desglosa en dominio y datos. La implementación remota conecta API Gateway con seis funciones Lambda, DynamoDB, S3 y Brevo.</desc>
+ <defs>
+  <style>
+   text{font-family:Arial,Helvetica,sans-serif;fill:#14243a}
+   .h1{font-size:38px;font-weight:700}.h2{font-size:23px;font-weight:700}.h3{font-size:20px;font-weight:700}
+   .body{font-size:17px}.small{font-size:15px;fill:#4f6076}.tiny{font-size:13px;fill:#5b6b7e}
+   .tag{font-size:14px;font-weight:700;letter-spacing:1.5px}
+   .arrow{stroke:#2563a6;stroke-width:4;fill:none;marker-end:url(#blueArrow)}
+   .dash{stroke:#73849a;stroke-width:2.5;stroke-dasharray:7 7;fill:none;marker-end:url(#grayArrow)}
+  </style>
+  <marker id="blueArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#2563a6"/></marker>
+  <marker id="grayArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#73849a"/></marker>
+  <filter id="shadow"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#193456" flood-opacity=".11"/></filter>
+ </defs>
+ <rect width="1680" height="1120" fill="#f6f9fd"/>
+ <rect width="1680" height="11" fill="#0b5cab"/>
+ <text x="72" y="65" class="h1">Plaza Norte Encuentra</text>
+ <text x="72" y="100" class="body">Diagrama de arquitectura del sistema · Aplicación Android y backend en AWS</text>
+
+ <rect x="60" y="135" width="1560" height="382" rx="25" fill="#fff" stroke="#dce5f0" stroke-width="2" filter="url(#shadow)"/>
+ <rect x="84" y="159" width="201" height="38" rx="19" fill="#0b5cab"/>
+ <text x="106" y="184" class="tag" fill="#fff">PATRÓN MVVM</text>
+ <text x="310" y="184" class="small">Una acción del usuario avanza hacia el modelo; el nuevo estado vuelve a la vista.</text>
+
+ <rect x="93" y="226" width="397" height="223" rx="18" fill="#e9f3ff" stroke="#89b8e8" stroke-width="2"/>
+ <text x="120" y="264" class="tag" fill="#0b5cab">V · VISTA</text>
+ <text x="120" y="302" class="h2">Pantallas Jetpack Compose</text>
+ <text x="120" y="338" class="body">Inicio · Mis reportes · Hallazgos</text>
+ <text x="120" y="367" class="body">Notificaciones · Perfil · Formularios</text>
+ <text x="120" y="411" class="small">Muestra el estado y recibe las acciones.</text>
+
+ <rect x="638" y="226" width="397" height="223" rx="18" fill="#eaf8f4" stroke="#83cdb6" stroke-width="2"/>
+ <text x="665" y="264" class="tag" fill="#08765b">VM · VIEWMODEL</text>
+ <text x="665" y="302" class="h2">ViewModels y estado de UI</text>
+ <text x="665" y="338" class="body">InicioViewModel · ReportesViewModel</text>
+ <text x="665" y="367" class="body">NotificacionesViewModel · otros</text>
+ <text x="665" y="411" class="small">Gestiona estado y llama casos de uso.</text>
+
+ <rect x="1183" y="226" width="397" height="223" rx="18" fill="#f2edff" stroke="#b7a0e5" stroke-width="2"/>
+ <text x="1210" y="264" class="tag" fill="#63439e">M · MODELO</text>
+ <text x="1210" y="302" class="h2">Dominio + Datos</text>
+ <text x="1210" y="338" class="body">Casos de uso · modelos · reglas</text>
+ <text x="1210" y="367" class="body">Repositorio e implementación</text>
+ <text x="1210" y="411" class="small">Procesa las operaciones y obtiene datos.</text>
+
+ <path d="M 502 326 L 625 326" class="arrow"/>
+ <text x="511" y="307" class="tiny">Acciones</text>
+ <path d="M 625 383 L 502 383" class="dash"/>
+ <text x="526" y="406" class="tiny">Estado</text>
+ <path d="M 1047 352 L 1170 352" class="arrow"/>
+ <text x="1063" y="334" class="tiny">Casos de uso</text>
+
+ <text x="72" y="574" class="h2">Clean Architecture: organización del código Android</text>
+ <text x="72" y="604" class="small">El patrón MVVM anterior se implementa dentro de estas capas; presentación usa el dominio, y datos implementa el contrato del dominio.</text>
+ <rect x="60" y="632" width="1560" height="200" rx="24" fill="#fff" stroke="#dce5f0" stroke-width="2" filter="url(#shadow)"/>
+ <rect x="88" y="656" width="446" height="146" rx="16" fill="#e9f3ff"/>
+ <text x="111" y="691" class="h3">1 · Presentación</text>
+ <text x="111" y="722" class="body">Pantallas Compose · ViewModels</text>
+ <text x="111" y="750" class="small">Navegación y estado de la interfaz</text>
+ <path d="M 542 729 L 593 729" class="arrow"/>
+ <rect x="601" y="656" width="446" height="146" rx="16" fill="#eaf8f4"/>
+ <text x="624" y="691" class="h3">2 · Dominio</text>
+ <text x="624" y="722" class="body">Casos de uso · modelos · validaciones</text>
+ <text x="624" y="750" class="small">Contrato RepositorioPlaza</text>
+ <path d="M 1055 729 L 1106 729" class="arrow"/>
+ <rect x="1114" y="656" width="478" height="146" rx="16" fill="#f2edff"/>
+ <text x="1137" y="691" class="h3">3 · Datos</text>
+ <text x="1137" y="722" class="body">RepositorioPlazaRemoto · Retrofit</text>
+ <text x="1137" y="750" class="small">RepositorioPlazaLocal · archivo cifrado</text>
+ <text x="72" y="862" class="small">AppContainer inyecta las dependencias. cloudDebug utiliza el repositorio remoto; localDebug utiliza el repositorio local.</text>
+
+ <path d="M 1352 807 L 1352 902" class="arrow"/>
+ <text x="1372" y="865" class="tiny">HTTPS / JSON</text>
+ <rect x="60" y="908" width="1560" height="168" rx="24" fill="#fff" stroke="#dce5f0" stroke-width="2" filter="url(#shadow)"/>
+ <rect x="85" y="933" width="140" height="38" rx="19" fill="#e4edfb"/>
+ <text x="111" y="958" class="tag" fill="#0b5cab">SERVIDOR</text>
+ <rect x="252" y="933" width="278" height="115" rx="14" fill="#e9f3ff" stroke="#b5cdec"/>
+ <text x="274" y="968" class="h3">API Gateway</text>
+ <text x="274" y="997" class="small">HTTP API · rutas</text>
+ <path d="M 538 991 L 583 991" class="arrow"/>
+ <rect x="591" y="933" width="402" height="115" rx="14" fill="#fff3e7" stroke="#ead0ac"/>
+ <text x="613" y="968" class="h3">6 funciones AWS Lambda</text>
+ <text x="613" y="995" class="small">Usuarios · Recuperaciones · Fotografías</text>
+ <text x="613" y="1018" class="small">Reportes · Hallazgos · Notificaciones</text>
+ <path d="M 1001 991 L 1046 991" class="arrow"/>
+ <rect x="1054" y="933" width="190" height="115" rx="14" fill="#eaf8f4" stroke="#add7c9"/>
+ <text x="1074" y="968" class="h3">DynamoDB</text>
+ <text x="1074" y="997" class="small">9 tablas</text>
+ <rect x="1260" y="933" width="158" height="115" rx="14" fill="#f2edff" stroke="#c9bdeb"/>
+ <text x="1280" y="968" class="h3">S3</text>
+ <text x="1280" y="997" class="small">Fotografías</text>
+ <rect x="1434" y="933" width="158" height="115" rx="14" fill="#fff0f0" stroke="#ebc3c3"/>
+ <text x="1454" y="968" class="h3">Brevo</text>
+ <text x="1454" y="997" class="small">Código por correo</text>
+ <text x="252" y="1065" class="tiny">Nota: la tabla plaza_dispositivos existe; las notificaciones push aún están pendientes de integración.</text>
+</svg>

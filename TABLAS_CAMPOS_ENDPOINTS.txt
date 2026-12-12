@@ -1,0 +1,95 @@
+PLAZA NORTE ENCUENTRA
+Inventario de tablas DynamoDB, campos y endpoints del API
+
+1. TABLAS Y CAMPOS
+
+Nota: DynamoDB permite atributos opcionales. Un campo listado puede no aparecer en todos los registros de una tabla. Las claves primarias de estas tablas son de tipo texto (String).
+
+plaza_usuarios
+  Clave primaria: id_usuario
+  Campos: nombres_apellidos, dni, correo, celular, rol, activo,
+          hash_contrasena, sal, algoritmo, iteraciones, version_sesion,
+          creado_en.
+
+plaza_identificadores_unicos
+  Clave primaria: identificador
+  Campos: id_usuario.
+  identificador contiene valores con prefijo CORREO# o DNI#.
+
+plaza_sesiones
+  Clave primaria: hash_token
+  Campos: id_usuario, version_sesion, creado_en, expira_en.
+  expira_en es un vencimiento en segundos Unix.
+
+plaza_recuperaciones
+  Clave primaria: hash_token
+  Campos: id_usuario, version_sesion, hash_codigo, sal_codigo,
+          intentos, solicitado_en, creado_en, expira_en.
+  expira_en es un vencimiento en segundos Unix.
+
+plaza_reportes_perdida
+  Clave primaria: id_reporte
+  Campos: id_usuario, nombre, categoria, otra_categoria, descripcion,
+          fecha_perdida, lugar_perdida, comentarios, id_fotografia,
+          estado, creado_en, actualizado_en, version,
+          id_objeto_entregado, entregado_en, id_personal_entrega.
+
+plaza_objetos_encontrados
+  Clave primaria: id_objeto_encontrado
+  Campos: id_personal_registro, nombre, categoria, otra_categoria,
+          descripcion, fecha_hallazgo, lugar_hallazgo, comentarios,
+          id_fotografia, disponible, creado_en, version,
+          id_reporte_entrega.
+
+plaza_fotografias
+  Clave primaria: id_fotografia
+  Campos: id_usuario, clave_s3, tipo_contenido, uso, completada,
+          creado_en, tamano_bytes.
+  El archivo de imagen se almacena en Amazon S3.
+
+plaza_notificaciones
+  Clave primaria: id_notificacion
+  Campos: id_usuario, id_reporte, id_objeto_encontrado, titulo,
+          creado_en, leida, leida_en.
+
+plaza_dispositivos
+  Clave primaria: id_dispositivo
+  Campos previstos: id_usuario, token_fcm, actualizado_en.
+  Estado: tabla creada; registro de dispositivos y notificaciones push
+          pendientes de integración. No tiene endpoints implementados.
+
+2. ENDPOINTS DE LA HTTP API
+
+funUsuarios
+  POST  /usuarios
+  POST  /usuarios/iniciar-sesion
+  PUT   /usuarios/perfil
+
+funRecuperaciones
+  POST  /recuperaciones/solicitar
+  POST  /recuperaciones/confirmar
+
+funFotografias
+  POST  /fotografias/solicitar
+  POST  /fotografias/completar
+  GET   /fotografias/{id}
+
+funReportesPerdida
+  GET   /reportes-perdida
+  POST  /reportes-perdida
+  GET   /reportes-perdida/{id}
+  PUT   /reportes-perdida/{id}
+  GET   /reportes-perdida/{id}/coincidencias
+  PUT   /reportes-perdida/{id}/estado
+
+funObjetosEncontrados
+  GET   /objetos-encontrados
+  POST  /objetos-encontrados
+  GET   /objetos-encontrados/{id}
+
+funNotificaciones
+  GET   /notificaciones
+  PUT   /notificaciones/{id}/leer
+
+Nota: los endpoints de registro, inicio de sesion y recuperacion de
+contrasena son publicos. Los demas requieren Authorization: Bearer <token>.
